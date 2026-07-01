@@ -1,0 +1,451 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		05FA1B398C9231F0C1C2FCDB /* BannerAdView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 192791B6BCE3887302098BF0 /* BannerAdView.swift */; };
+		0F498EF15792906373B8C9BD /* CarColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C39425F5CFAF83905B3BB0E /* CarColor.swift */; };
+		31830286C0F7F532740E23D6 /* CarTileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25D18234464B7279845399D5 /* CarTileView.swift */; };
+		36AB3D4BC4C08324D3448BB3 /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AB78B4AFD30785B0F856108 /* GameView.swift */; };
+		3BAD404784145808CC39467F /* WaitingBayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDE401B6C9A3914B265F6F65 /* WaitingBayView.swift */; };
+		4B2F2020EF3CD903FA44D05A /* RewardedAdManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91C2BA94C3EF6719814E363F /* RewardedAdManager.swift */; };
+		673FBFB6738CB533FE91CD0C /* GameOverlays.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08EFE6915FB05BDA1538FC4 /* GameOverlays.swift */; };
+		71A3F3CA237183376190C147 /* CarTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C2ED31926A8533FF05FB58B /* CarTile.swift */; };
+		7BF9F656D7A8BD1F3DC4CE84 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 4B6E9F9ACA4D2AC5F2F0DE4E /* GoogleMobileAds */; };
+		82826E8F0E43A4A034B7D0F5 /* AdUnitIDs.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDF935F619A65E4166498456 /* AdUnitIDs.swift */; };
+		B2BE6A822360333EAAF57AA1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7F1B69BD9CE92C1B66FDE7B1 /* Assets.xcassets */; };
+		BAD78F93FEED1B1715FEDDA7 /* Direction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4013D4CD56B62E734E147CA1 /* Direction.swift */; };
+		BF7B6842A7BB3FB7BA3AA34A /* GameViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCFEA74E15A896B522D56A9A /* GameViewModel.swift */; };
+		C1255A58A5111024B0B4D376 /* Bus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 642ED5AC1738F6AE8816B5AE /* Bus.swift */; };
+		C37AF3D951C8559E1EB83C92 /* BusQueueView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF2688C98872630A26FB58FA /* BusQueueView.swift */; };
+		C75EEB147E6D31646C971998 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12F267BB4E6309F7A32A26C0 /* ContentView.swift */; };
+		D39EF28889CBB19D4A3564A6 /* BusJamApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48A7D1C3E3A7EF4CEAE17489 /* BusJamApp.swift */; };
+		D7018355FEB5DA632F77A42A /* Level.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ECEFF48BEEB0836BA40F853 /* Level.swift */; };
+		F0EC4EA454621EE8A81D309E /* GridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8447E907FF59F1D9D4780BA0 /* GridView.swift */; };
+		F1A2AF8126BE3222170DFC27 /* TopBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EDF0337ACC113FFA1D19DE3 /* TopBarView.swift */; };
+		F638760CC79CD3DB4DE51C02 /* LevelGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3AE4C6464AA23BC3C1D555 /* LevelGenerator.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		12F267BB4E6309F7A32A26C0 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		192791B6BCE3887302098BF0 /* BannerAdView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BannerAdView.swift; sourceTree = "<group>"; };
+		25D18234464B7279845399D5 /* CarTileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarTileView.swift; sourceTree = "<group>"; };
+		3AB78B4AFD30785B0F856108 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
+		3C2ED31926A8533FF05FB58B /* CarTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarTile.swift; sourceTree = "<group>"; };
+		4013D4CD56B62E734E147CA1 /* Direction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Direction.swift; sourceTree = "<group>"; };
+		48A7D1C3E3A7EF4CEAE17489 /* BusJamApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BusJamApp.swift; sourceTree = "<group>"; };
+		642ED5AC1738F6AE8816B5AE /* Bus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bus.swift; sourceTree = "<group>"; };
+		65509D752F0AA8A221BD3580 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7C39425F5CFAF83905B3BB0E /* CarColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarColor.swift; sourceTree = "<group>"; };
+		7EDF0337ACC113FFA1D19DE3 /* TopBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopBarView.swift; sourceTree = "<group>"; };
+		7F1B69BD9CE92C1B66FDE7B1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8447E907FF59F1D9D4780BA0 /* GridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GridView.swift; sourceTree = "<group>"; };
+		8ECEFF48BEEB0836BA40F853 /* Level.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Level.swift; sourceTree = "<group>"; };
+		91C2BA94C3EF6719814E363F /* RewardedAdManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewardedAdManager.swift; sourceTree = "<group>"; };
+		A5CCA9575140521E2C020292 /* BusJam.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BusJam.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB3AE4C6464AA23BC3C1D555 /* LevelGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelGenerator.swift; sourceTree = "<group>"; };
+		AF2688C98872630A26FB58FA /* BusQueueView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BusQueueView.swift; sourceTree = "<group>"; };
+		BCFEA74E15A896B522D56A9A /* GameViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewModel.swift; sourceTree = "<group>"; };
+		BDE401B6C9A3914B265F6F65 /* WaitingBayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaitingBayView.swift; sourceTree = "<group>"; };
+		C08EFE6915FB05BDA1538FC4 /* GameOverlays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameOverlays.swift; sourceTree = "<group>"; };
+		FDF935F619A65E4166498456 /* AdUnitIDs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdUnitIDs.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		17833DC036C721EBE897366B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7BF9F656D7A8BD1F3DC4CE84 /* GoogleMobileAds in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		226DFEF4D7B0D58E91A7BBEB /* BusJam */ = {
+			isa = PBXGroup;
+			children = (
+				7F1B69BD9CE92C1B66FDE7B1 /* Assets.xcassets */,
+				48A7D1C3E3A7EF4CEAE17489 /* BusJamApp.swift */,
+				12F267BB4E6309F7A32A26C0 /* ContentView.swift */,
+				65509D752F0AA8A221BD3580 /* Info.plist */,
+				F2444798CCCC6BD4A2D304BF /* Ads */,
+				A38F2FF0C9DF7BA10CD0C5E6 /* Game */,
+				3474FD13A2FC6F1D710B775D /* Models */,
+				A1C138379ED150D1186143BF /* Views */,
+			);
+			path = BusJam;
+			sourceTree = "<group>";
+		};
+		3474FD13A2FC6F1D710B775D /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				642ED5AC1738F6AE8816B5AE /* Bus.swift */,
+				7C39425F5CFAF83905B3BB0E /* CarColor.swift */,
+				3C2ED31926A8533FF05FB58B /* CarTile.swift */,
+				4013D4CD56B62E734E147CA1 /* Direction.swift */,
+				8ECEFF48BEEB0836BA40F853 /* Level.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		3D0D89412FC6DD2BB9570445 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A5CCA9575140521E2C020292 /* BusJam.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		77B780C2E3437D0DAFD0D806 = {
+			isa = PBXGroup;
+			children = (
+				226DFEF4D7B0D58E91A7BBEB /* BusJam */,
+				3D0D89412FC6DD2BB9570445 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A1C138379ED150D1186143BF /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				AF2688C98872630A26FB58FA /* BusQueueView.swift */,
+				25D18234464B7279845399D5 /* CarTileView.swift */,
+				C08EFE6915FB05BDA1538FC4 /* GameOverlays.swift */,
+				3AB78B4AFD30785B0F856108 /* GameView.swift */,
+				8447E907FF59F1D9D4780BA0 /* GridView.swift */,
+				7EDF0337ACC113FFA1D19DE3 /* TopBarView.swift */,
+				BDE401B6C9A3914B265F6F65 /* WaitingBayView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A38F2FF0C9DF7BA10CD0C5E6 /* Game */ = {
+			isa = PBXGroup;
+			children = (
+				BCFEA74E15A896B522D56A9A /* GameViewModel.swift */,
+				AB3AE4C6464AA23BC3C1D555 /* LevelGenerator.swift */,
+			);
+			path = Game;
+			sourceTree = "<group>";
+		};
+		F2444798CCCC6BD4A2D304BF /* Ads */ = {
+			isa = PBXGroup;
+			children = (
+				FDF935F619A65E4166498456 /* AdUnitIDs.swift */,
+				192791B6BCE3887302098BF0 /* BannerAdView.swift */,
+				91C2BA94C3EF6719814E363F /* RewardedAdManager.swift */,
+			);
+			path = Ads;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		23D51F33A448FBD688DED37A /* BusJam */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 986E38BF95F1489C1E0DB33F /* Build configuration list for PBXNativeTarget "BusJam" */;
+			buildPhases = (
+				9ED866FCE090009A198C2BD1 /* Sources */,
+				6BAD58947E85503FDD7EE666 /* Resources */,
+				17833DC036C721EBE897366B /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BusJam;
+			packageProductDependencies = (
+				4B6E9F9ACA4D2AC5F2F0DE4E /* GoogleMobileAds */,
+			);
+			productName = BusJam;
+			productReference = A5CCA9575140521E2C020292 /* BusJam.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7F5B78A90F63BD4E363E7CC2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					23D51F33A448FBD688DED37A = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 72D3CE9982F9F61D03368817 /* Build configuration list for PBXProject "BusJam" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 77B780C2E3437D0DAFD0D806;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				CCEA0BEBE044FA0BBA6FE39B /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3D0D89412FC6DD2BB9570445 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				23D51F33A448FBD688DED37A /* BusJam */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6BAD58947E85503FDD7EE666 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B2BE6A822360333EAAF57AA1 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9ED866FCE090009A198C2BD1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				82826E8F0E43A4A034B7D0F5 /* AdUnitIDs.swift in Sources */,
+				05FA1B398C9231F0C1C2FCDB /* BannerAdView.swift in Sources */,
+				C1255A58A5111024B0B4D376 /* Bus.swift in Sources */,
+				D39EF28889CBB19D4A3564A6 /* BusJamApp.swift in Sources */,
+				C37AF3D951C8559E1EB83C92 /* BusQueueView.swift in Sources */,
+				0F498EF15792906373B8C9BD /* CarColor.swift in Sources */,
+				71A3F3CA237183376190C147 /* CarTile.swift in Sources */,
+				31830286C0F7F532740E23D6 /* CarTileView.swift in Sources */,
+				C75EEB147E6D31646C971998 /* ContentView.swift in Sources */,
+				BAD78F93FEED1B1715FEDDA7 /* Direction.swift in Sources */,
+				673FBFB6738CB533FE91CD0C /* GameOverlays.swift in Sources */,
+				36AB3D4BC4C08324D3448BB3 /* GameView.swift in Sources */,
+				BF7B6842A7BB3FB7BA3AA34A /* GameViewModel.swift in Sources */,
+				F0EC4EA454621EE8A81D309E /* GridView.swift in Sources */,
+				D7018355FEB5DA632F77A42A /* Level.swift in Sources */,
+				F638760CC79CD3DB4DE51C02 /* LevelGenerator.swift in Sources */,
+				4B2F2020EF3CD903FA44D05A /* RewardedAdManager.swift in Sources */,
+				F1A2AF8126BE3222170DFC27 /* TopBarView.swift in Sources */,
+				3BAD404784145808CC39467F /* WaitingBayView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		07B1C98355E13BE39AD557F6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = BusJam/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.eyedius.busjam;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		49A764A40EACAF4A6657EB8D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8D1D83AF477DB6CBCAA96A2E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		8D57BAB8D65FB7BCD7743645 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = BusJam/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.eyedius.busjam;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		72D3CE9982F9F61D03368817 /* Build configuration list for PBXProject "BusJam" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				49A764A40EACAF4A6657EB8D /* Debug */,
+				8D1D83AF477DB6CBCAA96A2E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		986E38BF95F1489C1E0DB33F /* Build configuration list for PBXNativeTarget "BusJam" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				07B1C98355E13BE39AD557F6 /* Debug */,
+				8D57BAB8D65FB7BCD7743645 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		CCEA0BEBE044FA0BBA6FE39B /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.13.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4B6E9F9ACA4D2AC5F2F0DE4E /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CCEA0BEBE044FA0BBA6FE39B /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 7F5B78A90F63BD4E363E7CC2 /* Project object */;
+}
