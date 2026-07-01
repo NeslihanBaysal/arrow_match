@@ -12,7 +12,9 @@
 		31830286C0F7F532740E23D6 /* CarTileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25D18234464B7279845399D5 /* CarTileView.swift */; };
 		36AB3D4BC4C08324D3448BB3 /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AB78B4AFD30785B0F856108 /* GameView.swift */; };
 		3BAD404784145808CC39467F /* WaitingBayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDE401B6C9A3914B265F6F65 /* WaitingBayView.swift */; };
+		4298941EA29406B11AA2555B /* LevelProgressStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 767DB1B62BBB5E1F6BB6B3D0 /* LevelProgressStore.swift */; };
 		4B2F2020EF3CD903FA44D05A /* RewardedAdManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91C2BA94C3EF6719814E363F /* RewardedAdManager.swift */; };
+		55FF7DC0C4C2888C841D4CEC /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B14D467D03704DA29856D0B8 /* HomeView.swift */; };
 		673FBFB6738CB533FE91CD0C /* GameOverlays.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08EFE6915FB05BDA1538FC4 /* GameOverlays.swift */; };
 		71A3F3CA237183376190C147 /* CarTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C2ED31926A8533FF05FB58B /* CarTile.swift */; };
 		7BF9F656D7A8BD1F3DC4CE84 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 4B6E9F9ACA4D2AC5F2F0DE4E /* GoogleMobileAds */; };
@@ -24,6 +26,7 @@
 		C37AF3D951C8559E1EB83C92 /* BusQueueView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF2688C98872630A26FB58FA /* BusQueueView.swift */; };
 		C75EEB147E6D31646C971998 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12F267BB4E6309F7A32A26C0 /* ContentView.swift */; };
 		D39EF28889CBB19D4A3564A6 /* BusJamApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48A7D1C3E3A7EF4CEAE17489 /* BusJamApp.swift */; };
+		D6AED00E18CDA0C6798F387C /* LevelDifficulty.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CF5AEAAD1426BC492738B46 /* LevelDifficulty.swift */; };
 		D7018355FEB5DA632F77A42A /* Level.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ECEFF48BEEB0836BA40F853 /* Level.swift */; };
 		F0EC4EA454621EE8A81D309E /* GridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8447E907FF59F1D9D4780BA0 /* GridView.swift */; };
 		F1A2AF8126BE3222170DFC27 /* TopBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EDF0337ACC113FFA1D19DE3 /* TopBarView.swift */; };
@@ -40,17 +43,20 @@
 		3CD63B0F68EC2049EA6DAFE1 /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingView.swift; sourceTree = "<group>"; };
 		4013D4CD56B62E734E147CA1 /* Direction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Direction.swift; sourceTree = "<group>"; };
 		48A7D1C3E3A7EF4CEAE17489 /* BusJamApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BusJamApp.swift; sourceTree = "<group>"; };
+		4CF5AEAAD1426BC492738B46 /* LevelDifficulty.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelDifficulty.swift; sourceTree = "<group>"; };
 		642ED5AC1738F6AE8816B5AE /* Bus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bus.swift; sourceTree = "<group>"; };
 		65509D752F0AA8A221BD3580 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		767DB1B62BBB5E1F6BB6B3D0 /* LevelProgressStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelProgressStore.swift; sourceTree = "<group>"; };
 		7C39425F5CFAF83905B3BB0E /* CarColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarColor.swift; sourceTree = "<group>"; };
 		7EDF0337ACC113FFA1D19DE3 /* TopBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopBarView.swift; sourceTree = "<group>"; };
 		7F1B69BD9CE92C1B66FDE7B1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8447E907FF59F1D9D4780BA0 /* GridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GridView.swift; sourceTree = "<group>"; };
 		8ECEFF48BEEB0836BA40F853 /* Level.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Level.swift; sourceTree = "<group>"; };
 		91C2BA94C3EF6719814E363F /* RewardedAdManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewardedAdManager.swift; sourceTree = "<group>"; };
-		A5CCA9575140521E2C020292 /* BusJam.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BusJam.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A5CCA9575140521E2C020292 /* BusJam.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BusJam.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AB3AE4C6464AA23BC3C1D555 /* LevelGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelGenerator.swift; sourceTree = "<group>"; };
 		AF2688C98872630A26FB58FA /* BusQueueView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BusQueueView.swift; sourceTree = "<group>"; };
+		B14D467D03704DA29856D0B8 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		BCFEA74E15A896B522D56A9A /* GameViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewModel.swift; sourceTree = "<group>"; };
 		BDE401B6C9A3914B265F6F65 /* WaitingBayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaitingBayView.swift; sourceTree = "<group>"; };
 		C08EFE6915FB05BDA1538FC4 /* GameOverlays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameOverlays.swift; sourceTree = "<group>"; };
@@ -79,6 +85,7 @@
 				F2444798CCCC6BD4A2D304BF /* Ads */,
 				A38F2FF0C9DF7BA10CD0C5E6 /* Game */,
 				3474FD13A2FC6F1D710B775D /* Models */,
+				C763A685427E39F82553BC43 /* Persistence */,
 				A1C138379ED150D1186143BF /* Views */,
 			);
 			path = BusJam;
@@ -92,6 +99,7 @@
 				3C2ED31926A8533FF05FB58B /* CarTile.swift */,
 				4013D4CD56B62E734E147CA1 /* Direction.swift */,
 				8ECEFF48BEEB0836BA40F853 /* Level.swift */,
+				4CF5AEAAD1426BC492738B46 /* LevelDifficulty.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -120,6 +128,7 @@
 				C08EFE6915FB05BDA1538FC4 /* GameOverlays.swift */,
 				3AB78B4AFD30785B0F856108 /* GameView.swift */,
 				8447E907FF59F1D9D4780BA0 /* GridView.swift */,
+				B14D467D03704DA29856D0B8 /* HomeView.swift */,
 				3CD63B0F68EC2049EA6DAFE1 /* LoadingView.swift */,
 				7EDF0337ACC113FFA1D19DE3 /* TopBarView.swift */,
 				BDE401B6C9A3914B265F6F65 /* WaitingBayView.swift */,
@@ -134,6 +143,14 @@
 				AB3AE4C6464AA23BC3C1D555 /* LevelGenerator.swift */,
 			);
 			path = Game;
+			sourceTree = "<group>";
+		};
+		C763A685427E39F82553BC43 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				767DB1B62BBB5E1F6BB6B3D0 /* LevelProgressStore.swift */,
+			);
+			path = Persistence;
 			sourceTree = "<group>";
 		};
 		F2444798CCCC6BD4A2D304BF /* Ads */ = {
@@ -179,7 +196,6 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					23D51F33A448FBD688DED37A = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -236,8 +252,11 @@
 				36AB3D4BC4C08324D3448BB3 /* GameView.swift in Sources */,
 				BF7B6842A7BB3FB7BA3AA34A /* GameViewModel.swift in Sources */,
 				F0EC4EA454621EE8A81D309E /* GridView.swift in Sources */,
+				55FF7DC0C4C2888C841D4CEC /* HomeView.swift in Sources */,
 				D7018355FEB5DA632F77A42A /* Level.swift in Sources */,
+				D6AED00E18CDA0C6798F387C /* LevelDifficulty.swift in Sources */,
 				F638760CC79CD3DB4DE51C02 /* LevelGenerator.swift in Sources */,
+				4298941EA29406B11AA2555B /* LevelProgressStore.swift in Sources */,
 				FAEE51597A2F0542A2A9A153 /* LoadingView.swift in Sources */,
 				4B2F2020EF3CD903FA44D05A /* RewardedAdManager.swift in Sources */,
 				F1A2AF8126BE3222170DFC27 /* TopBarView.swift in Sources */,
@@ -255,7 +274,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 22F85NF3SD;
 				INFOPLIST_FILE = BusJam/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -395,7 +414,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 22F85NF3SD;
 				INFOPLIST_FILE = BusJam/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (

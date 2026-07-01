@@ -2,14 +2,27 @@ import SwiftUI
 
 struct TopBarView: View {
     let levelNumber: Int
+    let difficulty: LevelDifficulty
     let remaining: Int
+    let onHome: () -> Void
     let onRestart: () -> Void
 
     var body: some View {
         HStack {
-            Text("Level \(levelNumber)")
-                .font(.title2.bold())
-                .foregroundColor(.white)
+            HStack(spacing: 6) {
+                Text("Level \(levelNumber)")
+                    .font(.title2.bold())
+                    .foregroundColor(.white)
+
+                if let badge = difficulty.badgeText {
+                    Text(badge)
+                        .font(.caption.bold())
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Capsule().fill(Color.red))
+                }
+            }
 
             Spacer()
 
@@ -26,6 +39,14 @@ struct TopBarView: View {
             .background(Capsule().fill(Color.black.opacity(0.25)))
 
             Spacer()
+
+            Button(action: onHome) {
+                Image(systemName: "house.fill")
+                    .font(.title3.bold())
+                    .foregroundColor(.white)
+                    .padding(8)
+                    .background(Circle().fill(Color.black.opacity(0.25)))
+            }
 
             Button(action: onRestart) {
                 Image(systemName: "arrow.clockwise")

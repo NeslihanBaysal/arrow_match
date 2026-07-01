@@ -4,6 +4,7 @@ import Combine
 @MainActor
 final class GameViewModel: ObservableObject {
     @Published private(set) var levelNumber: Int
+    @Published private(set) var difficulty: LevelDifficulty
     @Published private(set) var rows: Int
     @Published private(set) var cols: Int
     @Published private(set) var grid: [CarTile?]
@@ -23,6 +24,7 @@ final class GameViewModel: ObservableObject {
     init(levelNumber: Int = 1) {
         let level = LevelGenerator.generate(level: levelNumber)
         self.levelNumber = level.number
+        self.difficulty = level.difficulty
         self.rows = level.rows
         self.cols = level.cols
         self.baySize = level.baySize
@@ -35,6 +37,7 @@ final class GameViewModel: ObservableObject {
         }
         self.grid = g
         self.remainingOnGrid = level.tiles.count
+        LevelProgressStore.save(level.number)
     }
 
     func restart() {
@@ -42,12 +45,13 @@ final class GameViewModel: ObservableObject {
     }
 
     func nextLevel() {
-        loadLevel(levelNumber + 1)
+        loadLevel(min(levelNumber + 1, LevelGenerator.totalLevels))
     }
 
     private func loadLevel(_ number: Int) {
         let level = LevelGenerator.generate(level: number)
         levelNumber = level.number
+        difficulty = level.difficulty
         rows = level.rows
         cols = level.cols
         busQueue = level.buses
@@ -59,6 +63,7 @@ final class GameViewModel: ObservableObject {
         }
         grid = g
         remainingOnGrid = level.tiles.count
+        LevelProgressStore.save(level.number)
         isWon = false
         isLost = false
         lastMovedTile = nil

@@ -3,11 +3,45 @@ import Foundation
 enum LevelGenerator {
     static let busCapacity = 3
     static let baySize = 5
+    static let totalLevels = 1000
+
+    /// Levels repeat a 10-level difficulty pattern: 5 easy, 3 medium, 2 hard.
+    static func difficulty(for number: Int) -> LevelDifficulty {
+        switch (number - 1) % 10 {
+        case 0...4: return .easy
+        case 5...7: return .medium
+        default: return .hard
+        }
+    }
 
     static func generate(level number: Int) -> Level {
-        let rows = min(5 + (number - 1) / 3, 9)
-        let cols = min(6 + (number - 1) / 4, 9)
-        let colorCount = min(3 + (number - 1) / 2, CarColor.allCases.count)
+        let number = min(max(number, 1), totalLevels)
+        let difficulty = difficulty(for: number)
+
+        // Overall progression ramps up to the hardest grid/color settings by level 150,
+        // then holds there; difficulty tier nudges each level a bit easier or harder.
+        let progress = min(Double(number - 1) / 150.0, 1.0)
+        let baseRows = 5 + Int((progress * 4).rounded())
+        let baseCols = 6 + Int((progress * 3).rounded())
+        let baseColorCount = 3 + Int((progress * 4).rounded())
+
+        let rows: Int
+        let cols: Int
+        let colorCount: Int
+        switch difficulty {
+        case .easy:
+            rows = max(5, baseRows - 1)
+            cols = max(6, baseCols - 1)
+            colorCount = max(3, baseColorCount - 1)
+        case .medium:
+            rows = baseRows
+            cols = baseCols
+            colorCount = baseColorCount
+        case .hard:
+            rows = min(9, baseRows + 1)
+            cols = min(9, baseCols + 1)
+            colorCount = min(CarColor.allCases.count, baseColorCount + 1)
+        }
         let colors = CarColor.palette(count: colorCount)
 
         let totalCells = rows * cols
@@ -51,7 +85,7 @@ enum LevelGenerator {
         }
         busQueue.shuffle()
 
-        return Level(number: number, rows: rows, cols: cols, baySize: baySize, busCapacity: busCapacity, tiles: tiles, buses: busQueue)
+        return Level(number: number, difficulty: difficulty, rows: rows, cols: cols, baySize: baySize, busCapacity: busCapacity, tiles: tiles, buses: busQueue)
     }
 
     /// Bias the arrow toward the nearest edge so early moves are more often already clear.

@@ -3,9 +3,11 @@ import SwiftUI
 struct GameView: View {
     @StateObject private var game: GameViewModel
     @StateObject private var adManager = RewardedAdManager()
+    let onHome: () -> Void
 
-    init(levelNumber: Int = 1) {
+    init(levelNumber: Int = 1, onHome: @escaping () -> Void) {
         _game = StateObject(wrappedValue: GameViewModel(levelNumber: levelNumber))
+        self.onHome = onHome
     }
 
     var body: some View {
@@ -17,7 +19,7 @@ struct GameView: View {
             .ignoresSafeArea()
 
             VStack(spacing: 10) {
-                TopBarView(levelNumber: game.levelNumber, remaining: game.remainingOnGrid, onRestart: game.restart)
+                TopBarView(levelNumber: game.levelNumber, difficulty: game.difficulty, remaining: game.remainingOnGrid, onHome: onHome, onRestart: game.restart)
                 BusQueueView(buses: game.busQueue)
 
                 GridView(game: game)

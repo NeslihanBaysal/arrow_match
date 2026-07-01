@@ -2,6 +2,7 @@ import Foundation
 
 struct Level {
     let number: Int
+    let difficulty: LevelDifficulty
     let rows: Int
     let cols: Int
     let baySize: Int
