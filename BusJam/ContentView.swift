@@ -1,11 +1,12 @@
 import SwiftUI
 
 private enum Screen {
-    case loading, home, game
+    case loading, home, levelSelect, game
 }
 
 struct ContentView: View {
     @State private var screen: Screen = .loading
+    @State private var levelToPlay: Int = LevelProgressStore.load()
 
     var body: some View {
         ZStack {
@@ -14,14 +15,39 @@ struct ContentView: View {
                 LoadingView()
                     .transition(.opacity)
             case .home:
-                HomeView(startingLevel: LevelProgressStore.load()) {
-                    withAnimation(.easeInOut(duration: 0.3)) {
-                        screen = .game
+                HomeView(
+                    startingLevel: LevelProgressStore.load(),
+                    onStart: {
+                        levelToPlay = LevelProgressStore.load()
+                        withAnimation(.easeInOut(duration: 0.3)) {
+                            screen = .game
+                        }
+                    },
+                    onShowLevels: {
+                        withAnimation(.easeInOut(duration: 0.3)) {
+                            screen = .levelSelect
+                        }
                     }
-                }
+                )
+                .transition(.opacity)
+            case .levelSelect:
+                LevelSelectView(
+                    highestUnlocked: LevelProgressStore.load(),
+                    onBack: {
+                        withAnimation(.easeInOut(duration: 0.3)) {
+                            screen = .home
+                        }
+                    },
+                    onSelect: { level in
+                        levelToPlay = level
+                        withAnimation(.easeInOut(duration: 0.3)) {
+                            screen = .game
+                        }
+                    }
+                )
                 .transition(.opacity)
             case .game:
-                GameView(levelNumber: LevelProgressStore.load()) {
+                GameView(levelNumber: levelToPlay) {
                     withAnimation(.easeInOut(duration: 0.3)) {
                         screen = .home
                     }

@@ -37,7 +37,7 @@ final class GameViewModel: ObservableObject {
         }
         self.grid = g
         self.remainingOnGrid = level.tiles.count
-        LevelProgressStore.save(level.number)
+        LevelProgressStore.recordReached(level.number)
     }
 
     func restart() {
@@ -63,7 +63,7 @@ final class GameViewModel: ObservableObject {
         }
         grid = g
         remainingOnGrid = level.tiles.count
-        LevelProgressStore.save(level.number)
+        LevelProgressStore.recordReached(level.number)
         isWon = false
         isLost = false
         lastMovedTile = nil
