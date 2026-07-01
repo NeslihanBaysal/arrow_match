@@ -22,7 +22,9 @@ targets:
       path: BusJam/Info.plist
       properties:
         CFBundleDisplayName: "Arrow Match"
-        UILaunchScreen: {}
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+          UIImageName: LaunchLogo
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         UISupportedInterfaceOrientations~ipad:

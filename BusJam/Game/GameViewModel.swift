@@ -12,7 +12,10 @@ final class GameViewModel: ObservableObject {
     @Published private(set) var remainingOnGrid: Int = 0
     @Published private(set) var isWon = false
     @Published private(set) var isLost = false
+    @Published private(set) var unlockedBaySlots: Int
     @Published var lastBlockedTileID: UUID?
+
+    static let defaultUnlockedBaySlots = 3
 
     private let baySize: Int
     private var lastMovedTile: CarTile?
@@ -25,6 +28,7 @@ final class GameViewModel: ObservableObject {
         self.baySize = level.baySize
         self.busQueue = level.buses
         self.bay = Array(repeating: nil, count: level.baySize)
+        self.unlockedBaySlots = min(Self.defaultUnlockedBaySlots, level.baySize)
         var g = [CarTile?](repeating: nil, count: level.rows * level.cols)
         for tile in level.tiles {
             g[tile.row * level.cols + tile.col] = tile
@@ -48,6 +52,7 @@ final class GameViewModel: ObservableObject {
         cols = level.cols
         busQueue = level.buses
         bay = Array(repeating: nil, count: level.baySize)
+        unlockedBaySlots = min(Self.defaultUnlockedBaySlots, level.baySize)
         var g = [CarTile?](repeating: nil, count: level.rows * level.cols)
         for tile in level.tiles {
             g[tile.row * level.cols + tile.col] = tile
@@ -73,7 +78,7 @@ final class GameViewModel: ObservableObject {
             lastBlockedTileID = tile.id
             return
         }
-        guard let emptySlot = bay.firstIndex(where: { $0 == nil }) else {
+        guard let emptySlot = bay.indices.first(where: { $0 < unlockedBaySlots && bay[$0] == nil }) else {
             lastBlockedTileID = tile.id
             return
         }
@@ -119,6 +124,13 @@ final class GameViewModel: ObservableObject {
         evaluateEndState()
     }
 
+    /// Unlocks one additional bay slot for the current level. Costs one rewarded ad view.
+    func unlockNextBaySlot() {
+        guard !isWon, !isLost, unlockedBaySlots < baySize else { return }
+        unlockedBaySlots += 1
+        evaluateEndState()
+    }
+
     private func pathIsClear(for tile: CarTile) -> Bool {
         var r = tile.row + tile.direction.rowDelta
         var c = tile.col + tile.direction.colDelta
@@ -156,8 +168,8 @@ final class GameViewModel: ObservableObject {
             isWon = true
             return
         }
-        let bayFull = bay.allSatisfy { $0 != nil }
-        if bayFull && remainingOnGrid > 0 {
+        let unlockedBayFull = bay.prefix(unlockedBaySlots).allSatisfy { $0 != nil }
+        if unlockedBayFull && remainingOnGrid > 0 {
             isLost = true
         }
     }

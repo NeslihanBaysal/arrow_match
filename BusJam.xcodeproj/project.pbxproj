@@ -28,6 +28,7 @@
 		F0EC4EA454621EE8A81D309E /* GridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8447E907FF59F1D9D4780BA0 /* GridView.swift */; };
 		F1A2AF8126BE3222170DFC27 /* TopBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EDF0337ACC113FFA1D19DE3 /* TopBarView.swift */; };
 		F638760CC79CD3DB4DE51C02 /* LevelGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3AE4C6464AA23BC3C1D555 /* LevelGenerator.swift */; };
+		FAEE51597A2F0542A2A9A153 /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CD63B0F68EC2049EA6DAFE1 /* LoadingView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -36,6 +37,7 @@
 		25D18234464B7279845399D5 /* CarTileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarTileView.swift; sourceTree = "<group>"; };
 		3AB78B4AFD30785B0F856108 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
 		3C2ED31926A8533FF05FB58B /* CarTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarTile.swift; sourceTree = "<group>"; };
+		3CD63B0F68EC2049EA6DAFE1 /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingView.swift; sourceTree = "<group>"; };
 		4013D4CD56B62E734E147CA1 /* Direction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Direction.swift; sourceTree = "<group>"; };
 		48A7D1C3E3A7EF4CEAE17489 /* BusJamApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BusJamApp.swift; sourceTree = "<group>"; };
 		642ED5AC1738F6AE8816B5AE /* Bus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bus.swift; sourceTree = "<group>"; };
@@ -118,6 +120,7 @@
 				C08EFE6915FB05BDA1538FC4 /* GameOverlays.swift */,
 				3AB78B4AFD30785B0F856108 /* GameView.swift */,
 				8447E907FF59F1D9D4780BA0 /* GridView.swift */,
+				3CD63B0F68EC2049EA6DAFE1 /* LoadingView.swift */,
 				7EDF0337ACC113FFA1D19DE3 /* TopBarView.swift */,
 				BDE401B6C9A3914B265F6F65 /* WaitingBayView.swift */,
 			);
@@ -235,6 +238,7 @@
 				F0EC4EA454621EE8A81D309E /* GridView.swift in Sources */,
 				D7018355FEB5DA632F77A42A /* Level.swift in Sources */,
 				F638760CC79CD3DB4DE51C02 /* LevelGenerator.swift in Sources */,
+				FAEE51597A2F0542A2A9A153 /* LoadingView.swift in Sources */,
 				4B2F2020EF3CD903FA44D05A /* RewardedAdManager.swift in Sources */,
 				F1A2AF8126BE3222170DFC27 /* TopBarView.swift in Sources */,
 				3BAD404784145808CC39467F /* WaitingBayView.swift in Sources */,

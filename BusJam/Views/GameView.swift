@@ -24,7 +24,9 @@ struct GameView: View {
                     .padding(.horizontal)
                     .frame(maxHeight: .infinity)
 
-                WaitingBayView(bay: game.bay)
+                WaitingBayView(bay: game.bay, unlockedCount: game.unlockedBaySlots) {
+                    adManager.show { game.unlockNextBaySlot() }
+                }
 
                 HStack(spacing: 24) {
                     bottomButton(icon: "shuffle", label: "Karıştır") {
