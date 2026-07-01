@@ -55,7 +55,7 @@
 		8447E907FF59F1D9D4780BA0 /* GridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GridView.swift; sourceTree = "<group>"; };
 		8ECEFF48BEEB0836BA40F853 /* Level.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Level.swift; sourceTree = "<group>"; };
 		91C2BA94C3EF6719814E363F /* RewardedAdManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewardedAdManager.swift; sourceTree = "<group>"; };
-		A5CCA9575140521E2C020292 /* BusJam.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BusJam.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A5CCA9575140521E2C020292 /* BusJam.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BusJam.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AB3AE4C6464AA23BC3C1D555 /* LevelGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelGenerator.swift; sourceTree = "<group>"; };
 		AF2688C98872630A26FB58FA /* BusQueueView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BusQueueView.swift; sourceTree = "<group>"; };
 		B14D467D03704DA29856D0B8 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
@@ -199,7 +199,6 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					23D51F33A448FBD688DED37A = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -279,7 +278,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 22F85NF3SD;
 				INFOPLIST_FILE = BusJam/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -419,7 +418,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 22F85NF3SD;
 				INFOPLIST_FILE = BusJam/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
