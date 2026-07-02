@@ -7,6 +7,7 @@ private enum Screen {
 struct ContentView: View {
     @State private var screen: Screen = .loading
     @State private var levelToPlay: Int = LevelProgressStore.load()
+    @State private var hasFinishedLoading = false
 
     var body: some View {
         ZStack {
@@ -57,6 +58,8 @@ struct ContentView: View {
         }
         .statusBarHidden(false)
         .onAppear {
+            guard !hasFinishedLoading else { return }
+            hasFinishedLoading = true
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
                 withAnimation(.easeInOut(duration: 0.35)) {
                     screen = .home
