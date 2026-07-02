@@ -22,6 +22,8 @@ targets:
       path: BusJam/Info.plist
       properties:
         CFBundleDisplayName: "Arrow Match"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         UILaunchScreen:
           UIColorName: LaunchBackground
           UIImageName: LaunchLogo
@@ -55,6 +57,8 @@ targets:
           - SKAdNetworkIdentifier: mlmmfzh3r3.skadnetwork
     settings:
       base:
+        MARKETING_VERSION: "1.1"
+        CURRENT_PROJECT_VERSION: "1"
         PRODUCT_BUNDLE_IDENTIFIER: com.eyedius.busjam
         TARGETED_DEVICE_FAMILY: "1"
         SWIFT_VERSION: "5.0"
