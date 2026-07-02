@@ -31,7 +31,6 @@ targets:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationPortraitUpsideDown
         GADApplicationIdentifier: ca-app-pub-REDACTED
-        NSUserTrackingUsageDescription: "Bu tanımlayıcı, size daha alakalı reklamlar göstermek için kullanılacaktır."
         SKAdNetworkItems:
           - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork
           - SKAdNetworkIdentifier: 4fzdc2evr5.skadnetwork
