@@ -8,21 +8,21 @@ struct LevelThemeTrack: View {
     private var currentIndex: Int { LevelTheme.position(for: levelNumber) }
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 5) {
             ForEach(theme.icons.indices, id: \.self) { index in
                 let isCurrent = index == currentIndex
                 Text(theme.icons[index])
-                    .font(.system(size: isCurrent ? 24 : 18))
-                    .frame(width: isCurrent ? 42 : 34, height: isCurrent ? 42 : 34)
+                    .font(.system(size: isCurrent ? 17 : 13))
+                    .frame(width: isCurrent ? 28 : 22, height: isCurrent ? 28 : 22)
                     .background(
-                        RoundedRectangle(cornerRadius: 10)
+                        RoundedRectangle(cornerRadius: 7)
                             .fill(isCurrent ? Color.white : Color.white.opacity(0.35))
                     )
                     .overlay(
-                        RoundedRectangle(cornerRadius: 10)
-                            .strokeBorder(Color.white, lineWidth: isCurrent ? 2 : 0)
+                        RoundedRectangle(cornerRadius: 7)
+                            .strokeBorder(Color.white, lineWidth: isCurrent ? 1.5 : 0)
                     )
-                    .shadow(color: .black.opacity(isCurrent ? 0.25 : 0), radius: 4, y: 2)
+                    .shadow(color: .black.opacity(isCurrent ? 0.25 : 0), radius: 3, y: 1.5)
                     .scaleEffect(isCurrent ? 1.08 : 1)
             }
         }

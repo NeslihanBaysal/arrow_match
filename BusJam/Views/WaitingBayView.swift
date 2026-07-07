@@ -34,13 +34,6 @@ struct WaitingBayView: View {
                                     .font(.system(size: 14))
                                     .foregroundColor(.white.opacity(0.85))
                             )
-                            .overlay(alignment: .topTrailing) {
-                                Image(systemName: "play.circle.fill")
-                                    .font(.system(size: 14))
-                                    .foregroundStyle(.white, .red)
-                                    .background(Circle().fill(Color.white))
-                                    .offset(x: 5, y: -5)
-                            }
                     }
                 }
             }

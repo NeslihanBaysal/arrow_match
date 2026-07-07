@@ -137,13 +137,6 @@ struct GameView: View {
             .foregroundColor(.white)
             .frame(width: 84, height: 56)
             .background(RoundedRectangle(cornerRadius: 16).fill(Color.black.opacity(0.25)))
-            .overlay(alignment: .topTrailing) {
-                Image(systemName: "play.circle.fill")
-                    .font(.system(size: 18))
-                    .foregroundStyle(.white, .red)
-                    .background(Circle().fill(Color.white))
-                    .offset(x: 6, y: -6)
-            }
         }
     }
 }

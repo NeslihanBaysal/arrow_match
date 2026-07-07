@@ -35,12 +35,6 @@ struct BusQueueView: View {
                     RoundedRectangle(cornerRadius: 12)
                         .strokeBorder(Color.white.opacity(isFront ? 0.95 : 0.45), lineWidth: isFront ? 2.5 : 1)
                 )
-                .overlay(
-                    Image(systemName: "bus.fill")
-                        .font(.system(size: height * 0.5, weight: .semibold))
-                        .foregroundStyle(.white)
-                        .shadow(color: .black.opacity(0.25), radius: 1, y: 1)
-                )
                 .shadow(color: bus.color.color.opacity(isFront ? 0.55 : 0), radius: isFront ? 7 : 0, y: 3)
 
             if isFront {

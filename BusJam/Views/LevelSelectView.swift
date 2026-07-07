@@ -5,7 +5,7 @@ struct LevelSelectView: View {
     let onBack: () -> Void
     let onSelect: (Int) -> Void
 
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 12), count: 4)
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: 10), count: 5)
 
     var body: some View {
         ZStack {
@@ -37,7 +37,7 @@ struct LevelSelectView: View {
                 .padding(.bottom, 12)
 
                 ScrollView {
-                    LazyVGrid(columns: columns, spacing: 12) {
+                    LazyVGrid(columns: columns, spacing: 10) {
                         ForEach(1...LevelGenerator.totalLevels, id: \.self) { level in
                             levelCell(level)
                         }
