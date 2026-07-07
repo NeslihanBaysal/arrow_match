@@ -26,10 +26,12 @@ final class GameViewModel: ObservableObject {
     @Published private(set) var exitingTiles: [ExitingTile] = []
     @Published var lastBlockedTileID: UUID?
     @Published private(set) var goldBalance: Int = WalletStore.load()
+    @Published private(set) var isShuffling = false
 
     static let exitAnimationDuration: TimeInterval = 0.28
     static let levelCompletionReward = 10
     static let boostGoldCost = 15
+    static let shuffleAnimationDuration: TimeInterval = 3.0
 
     static let defaultUnlockedBaySlots = 3
 
@@ -150,6 +152,19 @@ final class GameViewModel: ObservableObject {
         lastMovedTile = nil
         isLost = false
         resolveGridDeadlocks()
+    }
+
+    /// Covers the board, reshuffles once fully hidden, then uncovers to reveal the new
+    /// layout — so the player sees a deliberate "shuffling" moment rather than an instant swap.
+    func shuffleGridAnimated() {
+        guard !isWon, !isLost, !isShuffling else { return }
+        isShuffling = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.shuffleAnimationDuration / 2) { [weak self] in
+            self?.shuffleGrid()
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.shuffleAnimationDuration) { [weak self] in
+            self?.isShuffling = false
+        }
     }
 
     func shuffleGrid() {

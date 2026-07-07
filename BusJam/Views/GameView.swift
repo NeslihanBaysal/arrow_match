@@ -120,7 +120,7 @@ struct GameView: View {
 
     private func perform(_ boost: BoostAction) {
         switch boost {
-        case .shuffle: game.shuffleGrid()
+        case .shuffle: game.shuffleGridAnimated()
         case .undo: game.undoLastMove()
         case .unlockBay: game.unlockNextBaySlot()
         }

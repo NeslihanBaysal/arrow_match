@@ -32,6 +32,47 @@ struct GridView: View {
                 }
             }
             .frame(width: proxy.size.width, height: proxy.size.height)
+            .overlay {
+                if game.isShuffling {
+                    ShuffleCoverView()
+                        .frame(width: proxy.size.width, height: proxy.size.height)
+                        .transition(.opacity)
+                }
+            }
+            .animation(.easeInOut(duration: 0.5), value: game.isShuffling)
         }
+    }
+}
+
+/// Hides the board behind a glowing cover while it reshuffles, so the swap itself never
+/// flashes into view — it fades in, the tiles change underneath, then it fades back out.
+private struct ShuffleCoverView: View {
+    @State private var pulse = false
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: 20)
+            .fill(
+                LinearGradient(
+                    colors: [Color.white.opacity(0.97), Color(red: 0.72, green: 0.84, blue: 1.0).opacity(0.97)],
+                    startPoint: .topLeading, endPoint: .bottomTrailing
+                )
+            )
+            .overlay(
+                VStack(spacing: 10) {
+                    Image(systemName: "shuffle")
+                        .font(.system(size: 40, weight: .bold))
+                        .foregroundColor(Color(red: 0.2, green: 0.4, blue: 0.75))
+                        .scaleEffect(pulse ? 1.15 : 0.88)
+                    Text("Karıştırılıyor...")
+                        .font(.headline.bold())
+                        .foregroundColor(Color(red: 0.2, green: 0.4, blue: 0.75))
+                }
+            )
+            .shadow(color: .white.opacity(0.7), radius: 20)
+            .onAppear {
+                withAnimation(.easeInOut(duration: 0.6).repeatForever(autoreverses: true)) {
+                    pulse = true
+                }
+            }
     }
 }
