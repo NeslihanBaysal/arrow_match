@@ -14,7 +14,9 @@ struct GridView: View {
                 ForEach(0..<game.rows, id: \.self) { row in
                     HStack(spacing: spacing) {
                         ForEach(0..<game.cols, id: \.self) { col in
-                            if let tile = game.tile(atRow: row, col: col) {
+                            if let returning = game.returningTile(atRow: row, col: col) {
+                                ReturningTileView(tile: returning.tile, size: tileSize)
+                            } else if let tile = game.tile(atRow: row, col: col) {
                                 CarTileView(
                                     tile: tile,
                                     isBlocked: game.lastBlockedTileID == tile.id,

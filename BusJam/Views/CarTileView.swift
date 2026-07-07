@@ -55,3 +55,27 @@ struct ExitingTileView: View {
             }
     }
 }
+
+/// Renders an undone tile flying back in from the direction it originally left, settling
+/// into its restored grid cell instead of just popping back into place.
+struct ReturningTileView: View {
+    let tile: CarTile
+    let size: CGFloat
+    @State private var animate = false
+
+    var body: some View {
+        CarTileView(tile: tile, size: size)
+            .offset(
+                x: animate ? 0 : CGFloat(tile.direction.colDelta) * size * 3,
+                y: animate ? 0 : CGFloat(tile.direction.rowDelta) * size * 3
+            )
+            .opacity(animate ? 1 : 0)
+            .scaleEffect(animate ? 1 : 0.7)
+            .allowsHitTesting(false)
+            .onAppear {
+                withAnimation(.easeOut(duration: GameViewModel.exitAnimationDuration)) {
+                    animate = true
+                }
+            }
+    }
+}

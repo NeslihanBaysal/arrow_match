@@ -10,6 +10,16 @@ struct ExitingTile: Identifiable {
     let col: Int
 }
 
+/// Full board state captured right before a tap, so undo can restore it exactly —
+/// including any bus boarding that tap triggered — rather than just moving one tile back.
+private struct UndoSnapshot {
+    let grid: [CarTile?]
+    let bay: [CarTile?]
+    let busQueue: [Bus]
+    let remainingOnGrid: Int
+    let movedTile: CarTile
+}
+
 @MainActor
 final class GameViewModel: ObservableObject {
     @Published private(set) var levelNumber: Int
@@ -24,6 +34,7 @@ final class GameViewModel: ObservableObject {
     @Published private(set) var isLost = false
     @Published private(set) var unlockedBaySlots: Int
     @Published private(set) var exitingTiles: [ExitingTile] = []
+    @Published private(set) var returningTiles: [ExitingTile] = []
     @Published var lastBlockedTileID: UUID?
     @Published private(set) var goldBalance: Int = WalletStore.load()
     @Published private(set) var isShuffling = false
@@ -38,7 +49,7 @@ final class GameViewModel: ObservableObject {
     static let defaultUnlockedBaySlots = 3
 
     private let baySize: Int
-    private var lastMovedTile: CarTile?
+    private var undoSnapshot: UndoSnapshot?
 
     init(levelNumber: Int = 1) {
         let level = LevelGenerator.generate(level: levelNumber)
@@ -85,8 +96,9 @@ final class GameViewModel: ObservableObject {
         LevelProgressStore.recordReached(level.number)
         isWon = false
         isLost = false
-        lastMovedTile = nil
+        undoSnapshot = nil
         exitingTiles = []
+        returningTiles = []
     }
 
     func tile(atRow row: Int, col: Int) -> CarTile? {
@@ -95,6 +107,10 @@ final class GameViewModel: ObservableObject {
 
     func exitingTile(atRow row: Int, col: Int) -> ExitingTile? {
         exitingTiles.first { $0.row == row && $0.col == col }
+    }
+
+    func returningTile(atRow row: Int, col: Int) -> ExitingTile? {
+        returningTiles.first { $0.row == row && $0.col == col }
     }
 
     func canMove(_ tile: CarTile) -> Bool {
@@ -125,10 +141,14 @@ final class GameViewModel: ObservableObject {
             lastBlockedTileID = tile.id
             return
         }
+
+        undoSnapshot = UndoSnapshot(
+            grid: grid, bay: bay, busQueue: busQueue, remainingOnGrid: remainingOnGrid, movedTile: tile
+        )
+
         grid[tile.row * cols + tile.col] = nil
         bay[emptySlot] = tile
         remainingOnGrid -= 1
-        lastMovedTile = tile
 
         let exiting = ExitingTile(tile: tile, row: tile.row, col: tile.col)
         exitingTiles.append(exiting)
@@ -143,17 +163,25 @@ final class GameViewModel: ObservableObject {
         evaluateEndState()
     }
 
-    /// One free undo: pulls the most recently placed bay tile back onto the grid.
+    /// One free undo: restores the exact board/bay/bus state from right before the last tap
+    /// — including reversing any boarding that tap triggered — then flies the tile back
+    /// through the air into its original grid cell.
     func undoLastMove() {
-        guard !isWon, !isLost, let last = lastMovedTile else { return }
-        guard let bayIndex = bay.firstIndex(where: { $0?.id == last.id }) else { return }
-        guard grid[last.row * cols + last.col] == nil else { return }
-        bay[bayIndex] = nil
-        grid[last.row * cols + last.col] = last
-        remainingOnGrid += 1
-        lastMovedTile = nil
+        guard !isWon, !isLost, let snapshot = undoSnapshot else { return }
+        let tile = snapshot.movedTile
+
+        grid = snapshot.grid
+        bay = snapshot.bay
+        busQueue = snapshot.busQueue
+        remainingOnGrid = snapshot.remainingOnGrid
+        undoSnapshot = nil
         isLost = false
-        resolveGridDeadlocks()
+
+        let returning = ExitingTile(tile: tile, row: tile.row, col: tile.col)
+        returningTiles.append(returning)
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.exitAnimationDuration) { [weak self] in
+            self?.returningTiles.removeAll { $0.id == returning.id }
+        }
     }
 
     /// Covers the board, reshuffles once fully hidden, then uncovers to reveal the new
