@@ -30,7 +30,7 @@ struct HomeView: View {
 
                 VStack(spacing: 12) {
                     Button(action: onStart) {
-                        Text(startingLevel > 1 ? "Devam Et — Level \(startingLevel)" : "Play")
+                        Text(startingLevel > 1 ? "Continue — Level \(startingLevel)" : "Play")
                             .font(.title2.bold())
                             .foregroundColor(Color(red: 0.2, green: 0.4, blue: 0.75))
                             .frame(maxWidth: .infinity)

@@ -30,7 +30,9 @@ final class GameViewModel: ObservableObject {
 
     static let exitAnimationDuration: TimeInterval = 0.28
     static let levelCompletionReward = 10
-    static let boostGoldCost = 15
+    static let shuffleGoldCost = 15
+    static let undoGoldCost = 10
+    static let unlockBayGoldCost = 15
     static let shuffleAnimationDuration: TimeInterval = 3.0
 
     static let defaultUnlockedBaySlots = 3

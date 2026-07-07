@@ -13,6 +13,14 @@ private enum BoostAction {
         case .unlockBay: return "Peron Aç"
         }
     }
+
+    var cost: Int {
+        switch self {
+        case .shuffle: return GameViewModel.shuffleGoldCost
+        case .undo: return GameViewModel.undoGoldCost
+        case .unlockBay: return GameViewModel.unlockBayGoldCost
+        }
+    }
 }
 
 struct GameView: View {
@@ -78,10 +86,10 @@ struct GameView: View {
             if let boost = pendingBoost {
                 SpendOrWatchOverlay(
                     actionTitle: boost.title,
-                    cost: GameViewModel.boostGoldCost,
+                    cost: boost.cost,
                     goldBalance: game.goldBalance,
                     onSpendGold: {
-                        if game.spendGold(GameViewModel.boostGoldCost) {
+                        if game.spendGold(boost.cost) {
                             perform(boost)
                             pendingBoost = nil
                         }
