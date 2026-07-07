@@ -19,15 +19,29 @@ struct BusQueueView: View {
     }
 
     private func busCard(_ bus: Bus, isFront: Bool) -> some View {
-        VStack(spacing: 4) {
-            RoundedRectangle(cornerRadius: 10)
-                .fill(bus.color.color)
-                .frame(width: isFront ? 56 : 40, height: isFront ? 40 : 30)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 10)
-                        .stroke(Color.white, lineWidth: isFront ? 3 : 1)
+        let width: CGFloat = isFront ? 58 : 42
+        let height: CGFloat = isFront ? 44 : 32
+
+        return VStack(spacing: 4) {
+            RoundedRectangle(cornerRadius: 12)
+                .fill(
+                    LinearGradient(
+                        colors: [bus.color.color.opacity(0.92), bus.color.color],
+                        startPoint: .top, endPoint: .bottom
+                    )
                 )
-                .shadow(radius: isFront ? 4 : 0)
+                .frame(width: width, height: height)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12)
+                        .strokeBorder(Color.white.opacity(isFront ? 0.95 : 0.45), lineWidth: isFront ? 2.5 : 1)
+                )
+                .overlay(
+                    Image(systemName: "bus.fill")
+                        .font(.system(size: height * 0.5, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .shadow(color: .black.opacity(0.25), radius: 1, y: 1)
+                )
+                .shadow(color: bus.color.color.opacity(isFront ? 0.55 : 0), radius: isFront ? 7 : 0, y: 3)
 
             if isFront {
                 HStack(spacing: 3) {

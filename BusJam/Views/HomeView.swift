@@ -5,6 +5,8 @@ struct HomeView: View {
     let onStart: () -> Void
     let onShowLevels: () -> Void
 
+    @State private var goldBalance: Int = WalletStore.load()
+
     var body: some View {
         ZStack {
             LinearGradient(
@@ -12,6 +14,16 @@ struct HomeView: View {
                 startPoint: .top, endPoint: .bottom
             )
             .ignoresSafeArea()
+
+            VStack {
+                HStack {
+                    Spacer()
+                    GoldBadge(amount: goldBalance)
+                }
+                Spacer()
+            }
+            .padding()
+            .padding(.top, 8)
 
             VStack(spacing: 22) {
                 Spacer()
@@ -53,5 +65,6 @@ struct HomeView: View {
                 Spacer()
             }
         }
+        .onAppear { goldBalance = WalletStore.load() }
     }
 }

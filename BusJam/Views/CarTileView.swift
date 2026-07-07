@@ -31,3 +31,27 @@ struct ShakeEffect: GeometryEffect {
         return ProjectionTransform(CGAffineTransform(translationX: translation, y: 0))
     }
 }
+
+/// Renders a tile that just left the grid, sliding it off in its arrow direction and
+/// fading it out instead of letting it vanish instantly.
+struct ExitingTileView: View {
+    let tile: CarTile
+    let size: CGFloat
+    @State private var animate = false
+
+    var body: some View {
+        CarTileView(tile: tile, size: size)
+            .offset(
+                x: animate ? CGFloat(tile.direction.colDelta) * size * 3 : 0,
+                y: animate ? CGFloat(tile.direction.rowDelta) * size * 3 : 0
+            )
+            .opacity(animate ? 0 : 1)
+            .scaleEffect(animate ? 0.7 : 1)
+            .allowsHitTesting(false)
+            .onAppear {
+                withAnimation(.easeIn(duration: GameViewModel.exitAnimationDuration)) {
+                    animate = true
+                }
+            }
+    }
+}

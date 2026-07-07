@@ -74,6 +74,8 @@ enum LevelGenerator {
             index += 1
         }
 
+        DeadlockResolver.resolve(tiles: &tiles, rows: rows, cols: cols)
+
         // Build the bus queue from the exact color counts placed on the grid, then shuffle.
         var busQueue: [Bus] = []
         for color in colors {

@@ -1,6 +1,15 @@
 import Foundation
 import Combine
 
+/// A tile that just left the grid, still rendered mid-flight while it slides off in its
+/// arrow direction so the removal doesn't read as an instant vanish.
+struct ExitingTile: Identifiable {
+    let id = UUID()
+    let tile: CarTile
+    let row: Int
+    let col: Int
+}
+
 @MainActor
 final class GameViewModel: ObservableObject {
     @Published private(set) var levelNumber: Int
@@ -14,7 +23,13 @@ final class GameViewModel: ObservableObject {
     @Published private(set) var isWon = false
     @Published private(set) var isLost = false
     @Published private(set) var unlockedBaySlots: Int
+    @Published private(set) var exitingTiles: [ExitingTile] = []
     @Published var lastBlockedTileID: UUID?
+    @Published private(set) var goldBalance: Int = WalletStore.load()
+
+    static let exitAnimationDuration: TimeInterval = 0.28
+    static let levelCompletionReward = 10
+    static let boostGoldCost = 5
 
     static let defaultUnlockedBaySlots = 3
 
@@ -67,14 +82,33 @@ final class GameViewModel: ObservableObject {
         isWon = false
         isLost = false
         lastMovedTile = nil
+        exitingTiles = []
     }
 
     func tile(atRow row: Int, col: Int) -> CarTile? {
         grid[row * cols + col]
     }
 
+    func exitingTile(atRow row: Int, col: Int) -> ExitingTile? {
+        exitingTiles.first { $0.row == row && $0.col == col }
+    }
+
     func canMove(_ tile: CarTile) -> Bool {
         pathIsClear(for: tile)
+    }
+
+    func creditGold(_ amount: Int) {
+        goldBalance += amount
+        WalletStore.save(goldBalance)
+    }
+
+    /// Returns false without deducting anything if the balance is too low.
+    @discardableResult
+    func spendGold(_ amount: Int) -> Bool {
+        guard goldBalance >= amount else { return false }
+        goldBalance -= amount
+        WalletStore.save(goldBalance)
+        return true
     }
 
     func tap(_ tile: CarTile) {
@@ -92,6 +126,15 @@ final class GameViewModel: ObservableObject {
         remainingOnGrid -= 1
         lastMovedTile = tile
 
+        let exiting = ExitingTile(tile: tile, row: tile.row, col: tile.col)
+        exitingTiles.append(exiting)
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.exitAnimationDuration) { [weak self] in
+            self?.exitingTiles.removeAll { $0.id == exiting.id }
+        }
+
+        // Removing a tile can newly line up two previously-unrelated tiles into a facing
+        // pair (or a longer loop) with nothing left between them to block one another.
+        resolveGridDeadlocks()
         resolveBoarding()
         evaluateEndState()
     }
@@ -106,6 +149,7 @@ final class GameViewModel: ObservableObject {
         remainingOnGrid += 1
         lastMovedTile = nil
         isLost = false
+        resolveGridDeadlocks()
     }
 
     func shuffleGrid() {
@@ -126,10 +170,23 @@ final class GameViewModel: ObservableObject {
             newGrid[pos.0 * cols + pos.1] = moved
         }
         grid = newGrid
+        resolveGridDeadlocks()
         evaluateEndState()
     }
 
-    /// Unlocks one additional bay slot for the current level. Costs one rewarded ad view.
+    /// Re-checks the current grid for tiles that now permanently block one another (e.g. two
+    /// tiles left facing each other once the tiles between them are gone) and redirects just
+    /// enough of them to keep the board solvable.
+    private func resolveGridDeadlocks() {
+        var liveTiles = grid.compactMap { $0 }
+        guard liveTiles.count > 1 else { return }
+        DeadlockResolver.resolve(tiles: &liveTiles, rows: rows, cols: cols)
+        for tile in liveTiles {
+            grid[tile.row * cols + tile.col] = tile
+        }
+    }
+
+    /// Unlocks one additional bay slot for the current level. Gated by gold/ad choice in GameView.
     func unlockNextBaySlot() {
         guard !isWon, !isLost, unlockedBaySlots < baySize else { return }
         unlockedBaySlots += 1

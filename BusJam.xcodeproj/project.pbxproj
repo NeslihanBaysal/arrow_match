@@ -33,6 +33,12 @@
 		F1A2AF8126BE3222170DFC27 /* TopBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EDF0337ACC113FFA1D19DE3 /* TopBarView.swift */; };
 		F638760CC79CD3DB4DE51C02 /* LevelGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3AE4C6464AA23BC3C1D555 /* LevelGenerator.swift */; };
 		FAEE51597A2F0542A2A9A153 /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CD63B0F68EC2049EA6DAFE1 /* LoadingView.swift */; };
+		CAFED17F41C244CBACC80932 /* DeadlockResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A31C1799B5B46CC8CA9B91F /* DeadlockResolver.swift */; };
+		6A80EE491DED4E61BCF34E87 /* GoldBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0178D912A4604699BEE6ED79 /* GoldBadge.swift */; };
+		A3AEE753FE9D41FF950FFC25 /* WalletStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A47BF57BD76C41A2B0B0A02E /* WalletStore.swift */; };
+		9BA8AB3EC8B04F07B2A672FC /* CoinIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = F51420D578214D0ABB11B491 /* CoinIcon.swift */; };
+		88F89A5A5E9D4C758E48FB50 /* LevelTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CE76FA0E3214075B9B8D446 /* LevelTheme.swift */; };
+		4F7705EA866C423EB7B38BCD /* LevelThemeTrack.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB3220F689314577A81CD5B1 /* LevelThemeTrack.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -63,6 +69,12 @@
 		BDE401B6C9A3914B265F6F65 /* WaitingBayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaitingBayView.swift; sourceTree = "<group>"; };
 		C08EFE6915FB05BDA1538FC4 /* GameOverlays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameOverlays.swift; sourceTree = "<group>"; };
 		FDF935F619A65E4166498456 /* AdUnitIDs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdUnitIDs.swift; sourceTree = "<group>"; };
+		3A31C1799B5B46CC8CA9B91F /* DeadlockResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeadlockResolver.swift; sourceTree = "<group>"; };
+		0178D912A4604699BEE6ED79 /* GoldBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoldBadge.swift; sourceTree = "<group>"; };
+		A47BF57BD76C41A2B0B0A02E /* WalletStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletStore.swift; sourceTree = "<group>"; };
+		F51420D578214D0ABB11B491 /* CoinIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoinIcon.swift; sourceTree = "<group>"; };
+		0CE76FA0E3214075B9B8D446 /* LevelTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelTheme.swift; sourceTree = "<group>"; };
+		EB3220F689314577A81CD5B1 /* LevelThemeTrack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelThemeTrack.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -102,6 +114,7 @@
 				4013D4CD56B62E734E147CA1 /* Direction.swift */,
 				8ECEFF48BEEB0836BA40F853 /* Level.swift */,
 				4CF5AEAAD1426BC492738B46 /* LevelDifficulty.swift */,
+				0CE76FA0E3214075B9B8D446 /* LevelTheme.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -135,6 +148,9 @@
 				3CD63B0F68EC2049EA6DAFE1 /* LoadingView.swift */,
 				7EDF0337ACC113FFA1D19DE3 /* TopBarView.swift */,
 				BDE401B6C9A3914B265F6F65 /* WaitingBayView.swift */,
+				0178D912A4604699BEE6ED79 /* GoldBadge.swift */,
+				F51420D578214D0ABB11B491 /* CoinIcon.swift */,
+				EB3220F689314577A81CD5B1 /* LevelThemeTrack.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -144,6 +160,7 @@
 			children = (
 				BCFEA74E15A896B522D56A9A /* GameViewModel.swift */,
 				AB3AE4C6464AA23BC3C1D555 /* LevelGenerator.swift */,
+				3A31C1799B5B46CC8CA9B91F /* DeadlockResolver.swift */,
 			);
 			path = Game;
 			sourceTree = "<group>";
@@ -152,6 +169,7 @@
 			isa = PBXGroup;
 			children = (
 				767DB1B62BBB5E1F6BB6B3D0 /* LevelProgressStore.swift */,
+				A47BF57BD76C41A2B0B0A02E /* WalletStore.swift */,
 			);
 			path = Persistence;
 			sourceTree = "<group>";
@@ -265,6 +283,12 @@
 				4B2F2020EF3CD903FA44D05A /* RewardedAdManager.swift in Sources */,
 				F1A2AF8126BE3222170DFC27 /* TopBarView.swift in Sources */,
 				3BAD404784145808CC39467F /* WaitingBayView.swift in Sources */,
+				CAFED17F41C244CBACC80932 /* DeadlockResolver.swift in Sources */,
+				6A80EE491DED4E61BCF34E87 /* GoldBadge.swift in Sources */,
+				A3AEE753FE9D41FF950FFC25 /* WalletStore.swift in Sources */,
+				9BA8AB3EC8B04F07B2A672FC /* CoinIcon.swift in Sources */,
+				88F89A5A5E9D4C758E48FB50 /* LevelTheme.swift in Sources */,
+				4F7705EA866C423EB7B38BCD /* LevelThemeTrack.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

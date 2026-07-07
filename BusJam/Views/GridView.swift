@@ -22,6 +22,8 @@ struct GridView: View {
                                 )
                                 .onTapGesture { game.tap(tile) }
                                 .animation(.easeInOut(duration: 0.15), value: game.lastBlockedTileID)
+                            } else if let exiting = game.exitingTile(atRow: row, col: col) {
+                                ExitingTileView(tile: exiting.tile, size: tileSize)
                             } else {
                                 Color.clear.frame(width: tileSize, height: tileSize)
                             }
