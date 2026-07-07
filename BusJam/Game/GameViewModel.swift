@@ -38,6 +38,7 @@ final class GameViewModel: ObservableObject {
     @Published var lastBlockedTileID: UUID?
     @Published private(set) var goldBalance: Int = WalletStore.load()
     @Published private(set) var isShuffling = false
+    @Published private(set) var justUnlockedTheme: LevelTheme?
 
     static let exitAnimationDuration: TimeInterval = 0.28
     static let levelCompletionReward = 10
@@ -68,10 +69,15 @@ final class GameViewModel: ObservableObject {
         self.grid = g
         self.remainingOnGrid = level.tiles.count
         LevelProgressStore.recordReached(level.number)
+        announceThemeIfNeeded(for: level.number)
     }
 
     func restart() {
         loadLevel(levelNumber)
+    }
+
+    func dismissThemeUnlock() {
+        justUnlockedTheme = nil
     }
 
     func nextLevel() {
@@ -94,11 +100,22 @@ final class GameViewModel: ObservableObject {
         grid = g
         remainingOnGrid = level.tiles.count
         LevelProgressStore.recordReached(level.number)
+        announceThemeIfNeeded(for: level.number)
         isWon = false
         isLost = false
         undoSnapshot = nil
         exitingTiles = []
         returningTiles = []
+    }
+
+    /// Flags a full-screen announcement the first time the player reaches a level whose
+    /// themed group hasn't been shown off yet — replaying earlier levels in that group
+    /// afterwards stays silent.
+    private func announceThemeIfNeeded(for level: Int) {
+        let groupIndex = (max(level, 1) - 1) / LevelTheme.groupSize
+        guard groupIndex > ThemeUnlockStore.highestAnnounced() else { return }
+        ThemeUnlockStore.recordAnnounced(groupIndex)
+        justUnlockedTheme = LevelTheme.theme(for: level)
     }
 
     func tile(atRow row: Int, col: Int) -> CarTile? {

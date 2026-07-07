@@ -122,6 +122,10 @@ struct GameView: View {
                     }
                 )
             }
+
+            if let theme = game.justUnlockedTheme {
+                ThemeUnlockOverlay(theme: theme, onClose: game.dismissThemeUnlock)
+            }
         }
         .onAppear { adManager.preload() }
     }
