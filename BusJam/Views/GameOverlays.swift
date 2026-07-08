@@ -124,7 +124,7 @@ private struct MultiplierGameView: View {
     let baseReward: Int
     let onStopped: (Int) -> Void
 
-    private static let multipliers = [2, 3, 5, 10, 5, 3, 2]
+    private static let multipliers = [1, 2, 3, 5, 3, 2, 1]
     private static let cycleDuration: Double = 1.3
 
     @State private var startDate = Date()
@@ -193,10 +193,10 @@ private struct MultiplierGameView: View {
 
     private func zoneColor(_ index: Int) -> Color {
         switch Self.multipliers[index] {
-        case 10: return Color(red: 0.95, green: 0.55, blue: 0.15)
         case 5: return Color(red: 0.85, green: 0.3, blue: 0.75)
         case 3: return Color(red: 0.3, green: 0.55, blue: 0.9)
-        default: return Color(red: 0.35, green: 0.75, blue: 0.4)
+        case 2: return Color(red: 0.35, green: 0.75, blue: 0.4)
+        default: return Color(red: 0.55, green: 0.6, blue: 0.68)
         }
     }
 
@@ -237,7 +237,7 @@ struct SpendOrWatchOverlay: View {
     @State private var insufficientFunds = false
 
     var body: some View {
-        OverlayCard {
+        OverlayCard(onClose: onCancel) {
             VStack(spacing: 16) {
                 OverlayBadge(colors: [Color(red: 1.0, green: 0.85, blue: 0.3), Color(red: 1.0, green: 0.65, blue: 0.1)]) {
                     CoinIcon(size: 52)
@@ -249,7 +249,7 @@ struct SpendOrWatchOverlay: View {
                         .foregroundColor(.primary)
                     Text("Altınla mı, video izleyerek mi yapmak istersin?")
                         .font(.subheadline)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(.black)
                         .multilineTextAlignment(.center)
                 }
 
@@ -274,12 +274,6 @@ struct SpendOrWatchOverlay: View {
                         colors: [Color(red: 0.3, green: 0.55, blue: 0.9), Color(red: 0.2, green: 0.4, blue: 0.75)],
                         action: onWatchAd
                     )
-                }
-
-                Button(action: onCancel) {
-                    Text("Vazgeç")
-                        .font(.subheadline.bold())
-                        .foregroundColor(.secondary)
                 }
             }
         }
@@ -428,6 +422,7 @@ private struct OverlayButton: View {
 }
 
 private struct OverlayCard<Content: View>: View {
+    var onClose: (() -> Void)? = nil
     @ViewBuilder let content: Content
     @State private var appeared = false
 
@@ -439,16 +434,32 @@ private struct OverlayCard<Content: View>: View {
                 .padding(.horizontal, 28)
                 .padding(.vertical, 32)
                 .frame(maxWidth: 340)
-                .background(RoundedRectangle(cornerRadius: 26).fill(Color.white))
+                .background(RoundedRectangle(cornerRadius: 26).fill(Color(red: 0.98, green: 0.96, blue: 0.91)))
                 .overlay(
                     RoundedRectangle(cornerRadius: 26)
-                        .strokeBorder(Color.black.opacity(0.06), lineWidth: 1)
+                        .strokeBorder(Color.black.opacity(0.08), lineWidth: 1)
                 )
+                .overlay(alignment: .topTrailing) {
+                    if let onClose {
+                        Button(action: onClose) {
+                            Image(systemName: "xmark")
+                                .font(.subheadline.bold())
+                                .foregroundColor(Color.black.opacity(0.45))
+                                .padding(9)
+                                .background(Circle().fill(Color.black.opacity(0.06)))
+                        }
+                        .buttonStyle(.plain)
+                        .padding(12)
+                    }
+                }
                 .shadow(color: Color.black.opacity(0.25), radius: 24, y: 12)
                 .padding(40)
                 .scaleEffect(appeared ? 1 : 0.85)
                 .opacity(appeared ? 1 : 0)
         }
+        // The card is always drawn on a white background, but .primary/.secondary
+        // follow the system appearance — force light so text stays readable in Dark Mode.
+        .colorScheme(.light)
         .onAppear {
             withAnimation(.spring(response: 0.45, dampingFraction: 0.7)) {
                 appeared = true
