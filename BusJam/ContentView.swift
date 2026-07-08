@@ -1,7 +1,7 @@
 import SwiftUI
 
 private enum Screen {
-    case loading, home, levelSelect, game
+    case loading, onboarding, home, levelSelect, game
 }
 
 struct ContentView: View {
@@ -15,6 +15,15 @@ struct ContentView: View {
             case .loading:
                 LoadingView()
                     .transition(.opacity)
+            case .onboarding:
+                OnboardingView(
+                    onFinish: {
+                        withAnimation(.easeInOut(duration: 0.3)) {
+                            screen = .home
+                        }
+                    }
+                )
+                .transition(.opacity)
             case .home:
                 HomeView(
                     startingLevel: LevelProgressStore.load(),
@@ -62,7 +71,7 @@ struct ContentView: View {
             hasFinishedLoading = true
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
                 withAnimation(.easeInOut(duration: 0.35)) {
-                    screen = .home
+                    screen = OnboardingStore.hasCompleted() ? .home : .onboarding
                 }
             }
         }

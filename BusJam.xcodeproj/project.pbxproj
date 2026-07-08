@@ -13,6 +13,7 @@
 		0DD25722E047E33EDD61122D /* DeadlockResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 213C752F5E802C08271B7B40 /* DeadlockResolver.swift */; };
 		0F498EF15792906373B8C9BD /* CarColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C39425F5CFAF83905B3BB0E /* CarColor.swift */; };
 		126AE20AF17711F4A4E0C208 /* LevelThemeTrack.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDB6B33DAB91A8CB93C84E90 /* LevelThemeTrack.swift */; };
+		147164AC5E2FB5D167ACF5BF /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8032D4A9655EBAF9B343129 /* OnboardingView.swift */; };
 		31830286C0F7F532740E23D6 /* CarTileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25D18234464B7279845399D5 /* CarTileView.swift */; };
 		36AB3D4BC4C08324D3448BB3 /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AB78B4AFD30785B0F856108 /* GameView.swift */; };
 		3BAD404784145808CC39467F /* WaitingBayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDE401B6C9A3914B265F6F65 /* WaitingBayView.swift */; };
@@ -24,6 +25,7 @@
 		71A3F3CA237183376190C147 /* CarTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C2ED31926A8533FF05FB58B /* CarTile.swift */; };
 		7BA001612FFEBF04CC09E38D /* CoinIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77585EEBECE42D0802C18664 /* CoinIcon.swift */; };
 		7BF9F656D7A8BD1F3DC4CE84 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 4B6E9F9ACA4D2AC5F2F0DE4E /* GoogleMobileAds */; };
+		7D1673062B3E2D0642587A3F /* OnboardingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D89DB6F6DEB31B3035FFD88 /* OnboardingStore.swift */; };
 		82826E8F0E43A4A034B7D0F5 /* AdUnitIDs.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDF935F619A65E4166498456 /* AdUnitIDs.swift */; };
 		8BE98AC759D0E299ACE89F4C /* LevelTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EEAE0EE8B25CDCB88052356 /* LevelTheme.swift */; };
 		9C15D1F88184D806842D8EA7 /* LevelSelectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 029420C8071ADCE55166E34A /* LevelSelectView.swift */; };
@@ -48,6 +50,7 @@
 		12F267BB4E6309F7A32A26C0 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		192791B6BCE3887302098BF0 /* BannerAdView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BannerAdView.swift; sourceTree = "<group>"; };
 		1AFEE01DAFCF4E2884B355BD /* ThemeUnlockStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeUnlockStore.swift; sourceTree = "<group>"; };
+		1D89DB6F6DEB31B3035FFD88 /* OnboardingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingStore.swift; sourceTree = "<group>"; };
 		213C752F5E802C08271B7B40 /* DeadlockResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeadlockResolver.swift; sourceTree = "<group>"; };
 		25D18234464B7279845399D5 /* CarTileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarTileView.swift; sourceTree = "<group>"; };
 		3AB78B4AFD30785B0F856108 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
@@ -77,6 +80,7 @@
 		BDB6B33DAB91A8CB93C84E90 /* LevelThemeTrack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelThemeTrack.swift; sourceTree = "<group>"; };
 		BDE401B6C9A3914B265F6F65 /* WaitingBayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaitingBayView.swift; sourceTree = "<group>"; };
 		C08EFE6915FB05BDA1538FC4 /* GameOverlays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameOverlays.swift; sourceTree = "<group>"; };
+		E8032D4A9655EBAF9B343129 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		EE2F54FAD0708F207219A137 /* WalletStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletStore.swift; sourceTree = "<group>"; };
 		FDF935F619A65E4166498456 /* AdUnitIDs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdUnitIDs.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -153,6 +157,7 @@
 				029420C8071ADCE55166E34A /* LevelSelectView.swift */,
 				BDB6B33DAB91A8CB93C84E90 /* LevelThemeTrack.swift */,
 				3CD63B0F68EC2049EA6DAFE1 /* LoadingView.swift */,
+				E8032D4A9655EBAF9B343129 /* OnboardingView.swift */,
 				A53D40BAF167D897996894EC /* ThemeUnlockOverlay.swift */,
 				7EDF0337ACC113FFA1D19DE3 /* TopBarView.swift */,
 				BDE401B6C9A3914B265F6F65 /* WaitingBayView.swift */,
@@ -174,6 +179,7 @@
 			isa = PBXGroup;
 			children = (
 				767DB1B62BBB5E1F6BB6B3D0 /* LevelProgressStore.swift */,
+				1D89DB6F6DEB31B3035FFD88 /* OnboardingStore.swift */,
 				1AFEE01DAFCF4E2884B355BD /* ThemeUnlockStore.swift */,
 				EE2F54FAD0708F207219A137 /* WalletStore.swift */,
 			);
@@ -292,6 +298,8 @@
 				8BE98AC759D0E299ACE89F4C /* LevelTheme.swift in Sources */,
 				126AE20AF17711F4A4E0C208 /* LevelThemeTrack.swift in Sources */,
 				FAEE51597A2F0542A2A9A153 /* LoadingView.swift in Sources */,
+				7D1673062B3E2D0642587A3F /* OnboardingStore.swift in Sources */,
+				147164AC5E2FB5D167ACF5BF /* OnboardingView.swift in Sources */,
 				4B2F2020EF3CD903FA44D05A /* RewardedAdManager.swift in Sources */,
 				06ABDE3FF0FA68A436C8AF80 /* ThemeUnlockOverlay.swift in Sources */,
 				DA9EF9B0D584CB71FA18256A /* ThemeUnlockStore.swift in Sources */,
