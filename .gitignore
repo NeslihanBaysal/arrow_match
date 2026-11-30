@@ -5,3 +5,6 @@ DerivedData/
 .build/
 .swiftpm/
 *.ipa
+
+# Secrets
+Config/Secrets.xcconfig

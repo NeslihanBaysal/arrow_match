@@ -10,6 +10,9 @@ packages:
     from: 11.13.0
 targets:
   BusJam:
+    configFiles:
+      Debug: Config/Secrets.xcconfig
+      Release: Config/Secrets.xcconfig
     type: application
     platform: iOS
     deploymentTarget: "16.0"
@@ -32,7 +35,9 @@ targets:
         UISupportedInterfaceOrientations~ipad:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationPortraitUpsideDown
-        GADApplicationIdentifier: ca-app-pub-REDACTED
+        GADApplicationIdentifier: "$(GAD_APP_ID)"
+        GADRewardedAdUnitID: "$(GAD_REWARDED_ID)"
+        GADBannerAdUnitID: "$(GAD_BANNER_ID)"
         SKAdNetworkItems:
           - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork
           - SKAdNetworkIdentifier: 4fzdc2evr5.skadnetwork

@@ -47,6 +47,7 @@
 
 /* Begin PBXFileReference section */
 		029420C8071ADCE55166E34A /* LevelSelectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelSelectView.swift; sourceTree = "<group>"; };
+		0E249B86A2F459BF6DAA41FD /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
 		12F267BB4E6309F7A32A26C0 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		192791B6BCE3887302098BF0 /* BannerAdView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BannerAdView.swift; sourceTree = "<group>"; };
 		1AFEE01DAFCF4E2884B355BD /* ThemeUnlockStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeUnlockStore.swift; sourceTree = "<group>"; };
@@ -139,6 +140,7 @@
 			isa = PBXGroup;
 			children = (
 				226DFEF4D7B0D58E91A7BBEB /* BusJam */,
+				BAF3CE56C13DB264C59B2DD5 /* Config */,
 				3D0D89412FC6DD2BB9570445 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -173,6 +175,14 @@
 				AB3AE4C6464AA23BC3C1D555 /* LevelGenerator.swift */,
 			);
 			path = Game;
+			sourceTree = "<group>";
+		};
+		BAF3CE56C13DB264C59B2DD5 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				0E249B86A2F459BF6DAA41FD /* Secrets.xcconfig */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 		C763A685427E39F82553BC43 /* Persistence */ = {
@@ -314,6 +324,7 @@
 /* Begin XCBuildConfiguration section */
 		07B1C98355E13BE39AD557F6 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0E249B86A2F459BF6DAA41FD /* Secrets.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -456,6 +467,7 @@
 		};
 		8D57BAB8D65FB7BCD7743645 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0E249B86A2F459BF6DAA41FD /* Secrets.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
