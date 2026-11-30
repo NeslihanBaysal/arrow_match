@@ -1,51 +1,38 @@
-# Bus Jam
+# Arrow Match
 
-SwiftUI ile yazılmış, sadece iOS hedefleyen bir "Bus Jam" tarzı bulmaca oyunu.
+A tile-matching puzzle game for iOS, designed, built and published solo.
 
-## Nasıl açılır
+[![Download on the App Store](https://img.shields.io/badge/App_Store-Download-0D96F6?logo=apple&logoColor=white)](https://apps.apple.com/tr/app/arrow-match/id6786664989)
+
+## Features
+
+- 500+ handcrafted levels with themed level groups and animated transitions
+- Power-ups and an in-game gold economy
+- Undo and board shuffle mechanics
+- First-run onboarding tutorial
+- Rewarded and banner ads via Google Mobile Ads
+- Localized UI
+
+## Tech Stack
+
+- **Swift & SwiftUI**, iOS 16+
+- **XcodeGen** for project generation (`project.yml`)
+- **Google Mobile Ads SDK** via Swift Package Manager
+- Build settings–driven versioning, TestFlight and App Store Connect release flow
+
+## Getting Started
 
 ```bash
+brew install xcodegen
+cp Config/Secrets.example.xcconfig Config/Secrets.xcconfig
+xcodegen generate
 open BusJam.xcodeproj
 ```
 
-Xcode'da `BusJam` şemasını seçip bir simülatörde çalıştırman yeterli. Proje dosyası [XcodeGen](https://github.com/yonaskolb/XcodeGen) ile `project.yml`'den üretiliyor; kaynak dosyalarını (klasör ekleme/çıkarma) değiştirirsen yeniden üretmek için:
+`Secrets.example.xcconfig` contains Google's official AdMob test IDs, so the project builds and shows test ads out of the box. `Config/Secrets.xcconfig` is git-ignored; put your own AdMob IDs there.
 
-```bash
-xcodegen generate
-```
+> The internal project and target name is `BusJam`, the game's working title during development.
 
-## Oynanış
+## Author
 
-- Her araç bir renk ve bir ok yönü taşır. Aracın ok yönünde ızgara kenarına kadar önü boşsa dokunulabilir.
-- Dokunulan araç **bekleme rafına** (7 slot) gider.
-- Sıradaki otobüsün rengiyle eşleşen araçlar rafta otomatik olarak otobüse biner; otobüs dolunca bir sonraki otobüs sıraya gelir.
-- Raf tamamen dolup ızgarada hâlâ araç kalırsa level kaybedilir.
-- Izgara boşalıp raf da boşalınca level kazanılır ve bir sonraki level otomatik üretilir (level arttıkça ızgara büyür, renk çeşidi artar).
-
-## Peron / Garaj kartları
-
-Üstte 5 araç kartı var: 2'si varsayılan olarak açık, diğer 3'ü kilitli. Kilitli bir karta dokunmak ödüllü reklamı (rewarded video) tetikler; reklam tamamlanınca **tam olarak o bir kart** açılır. Kartlar kozmetiktir, oynanışı etkilemez; UserDefaults'ta kalıcıdır.
-
-## Reklamlar (AdMob)
-
-Proje şu an Google'ın herkese açık **test** ID'lerini kullanıyor, böylece kendi AdMob hesabın olmadan build alıp test edebilirsin:
-
-- `GADApplicationIdentifier` → `project.yml` içinde
-- Rewarded ad unit ID → `BusJam/Ads/RewardedAdManager.swift` içindeki `adUnitID`
-
-**App Store'a göndermeden önce** yapman gerekenler:
-1. [admob.google.com](https://admob.google.com) üzerinden bir uygulama ve rewarded ad unit oluştur.
-2. Yukarıdaki iki test ID'sini kendi gerçek ID'lerinle değiştir.
-3. `project.yml`'deki `SKAdNetworkItems` listesini Google'ın güncel [SKAdNetwork listesi](https://developers.google.com/admob/ios/choose-networks) ile karşılaştırıp genişlet.
-4. `xcodegen generate` çalıştırıp projeyi yeniden üret.
-
-## Proje yapısı
-
-```
-BusJam/
-  Models/      CarColor, Direction, CarTile, Bus, Level
-  Game/        LevelGenerator (prosedürel level üretimi), GameViewModel (oyun mantığı)
-  Views/       Tüm SwiftUI ekranları
-  Ads/         RewardedAdManager (AdMob)
-  Persistence/ GarageStore (kart kilidi/seçimi, UserDefaults)
-```
+Neslihan Baysal · [LinkedIn](https://www.linkedin.com/in/neslihan-baysal)
